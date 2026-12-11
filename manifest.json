@@ -1,6 +1,6 @@
 {
-  "name": "PGVCL Dashboards",
-  "short_name": "PGVCL",
+  "name": "Tech Hub",
+  "short_name": "Tech Hub",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

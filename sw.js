@@ -1,4 +1,4 @@
-const CACHE = "pgvcl-dash-v1";
+const CACHE = "pgvcl-dash-v2";
 const FILES = ["./", "index.html", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
