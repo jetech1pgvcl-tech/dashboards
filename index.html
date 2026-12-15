@@ -11,6 +11,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Noto+Sans+Gujarati:wght@400;500;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Hide "Install App" when the page is already running inside the installed app */
+(function(){
+  var app=false,ua=navigator.userAgent||'';
+  try{
+    ['standalone','fullscreen','minimal-ui'].forEach(function(m){
+      if(window.matchMedia('(display-mode: '+m+')').matches)app=true;
+    });
+  }catch(e){}
+  if(navigator.standalone)app=true;                       /* iPhone home-screen app */
+  if(/; wv\)/.test(ua))app=true;                          /* Android WebView (APK) */
+  if((document.referrer||'').indexOf('android-app://')===0)app=true; /* Android TWA */
+  if(/[?&]app=1(&|$)/.test(location.search))app=true;     /* manual flag */
+  if(app)document.documentElement.classList.add('in-app');
+})();
+</script>
 <style>
 :root{
   --navy:#14233F; --navy-2:#1E3359; --brand:#B01257; --brand-dk:#8E0E45;
@@ -42,6 +58,8 @@ main{max-width:720px;margin:0 auto;padding:28px 16px calc(32px + env(safe-area-i
 .btn{display:inline-block;padding:10px 18px;background:var(--brand);color:#fff;border-radius:5px;text-decoration:none;font-weight:600;font-size:.95rem}
 .btn:hover,.btn:focus-visible{background:var(--brand-dk)}
 .note{margin:14px 0 0;font-size:.9rem;color:var(--muted)}
+html.in-app .install{display:none}
+@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){.install{display:none}}
 footer{text-align:center;padding:0 16px calc(28px + env(safe-area-inset-bottom,0px));font-size:.85rem;color:var(--muted)}
 </style>
 </head>
