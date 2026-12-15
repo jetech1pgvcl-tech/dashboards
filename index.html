@@ -7,6 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tech Hub">
 <meta name="theme-color" content="#14233F">
+<meta name="color-scheme" content="light">
 <title>PGVCL Tech Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +32,7 @@
 :root{
   --navy:#14233F; --navy-2:#1E3359; --brand:#B01257; --brand-dk:#8E0E45;
   --bg:#EEF1F6; --surface:#FBF4E4; --cream-line:#E3D6B8; --line:#DCCFB0; --ink:#1B2433; --muted:#5B6678; --gold:#B8924A;
-  box-sizing:border-box;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0E1626; --surface:#17233B; --line:#2B3B59; --ink:#E8ECF4; --muted:#9AA6BB; --brand:#E04A8A; --brand-dk:#C23676}
+  box-sizing:border-box; color-scheme:light;
 }
 *,*::before,*::after{box-sizing:inherit}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Gujarati",system-ui,sans-serif;line-height:1.6}
@@ -54,7 +52,6 @@ main{max-width:720px;margin:0 auto;padding:20px 16px calc(32px + env(safe-area-i
 .chev{color:var(--brand);font-size:1.3rem;line-height:1}
 .install{margin-top:30px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
 .install h2{margin:0 0 10px;font-family:"Source Serif 4",Georgia,serif;font-size:1.15rem;color:var(--navy-2)}
-@media (prefers-color-scheme:dark){.install h2{color:#C9D3E6}}
 .btn{display:inline-block;padding:10px 18px;background:var(--brand);color:#fff;border-radius:5px;text-decoration:none;font-weight:600;font-size:.95rem}
 .btn:hover,.btn:focus-visible{background:var(--brand-dk)}
 .note{margin:14px 0 0;font-size:.9rem;color:var(--muted)}
