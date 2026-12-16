@@ -8,6 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tech Hub">
 <title>Tech Hub</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <!-- જો તમારી જૂની ફાઇલમાં manifest / apple-touch-icon / service worker ની લાઇન હોય તો અહીં head માં ઉમેરી દેજો -->
 <style>
 :root{
@@ -162,6 +165,7 @@ html.installed .install{display:none!important}
       <button class="btn" id="pwa" hidden>⬇ Install App</button>
       <a class="btn ghost" href="https://jetech1pgvcl-tech.github.io/dashboards/Tech_Hub.apk">🤖 Android App (APK) Download</a>
     </div>
+    <div class="ios" style="margin-bottom:8px">💻 Windows / Mac: Click the install icon in the Edge or Chrome address bar, or open the browser menu → Apps → Install this site as an app.</div><br>
     <div class="ios">🍎 iPhone: Tap the Share button in Safari, then choose "Add to Home Screen".</div>
   </section>
 
@@ -174,6 +178,7 @@ html.installed .install{display:none!important}
   if(inApp)document.documentElement.classList.add('installed');
   window.addEventListener('appinstalled',function(){document.documentElement.classList.add('installed')});
 })();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 let dp;
 const b=document.getElementById('pwa');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});

@@ -1,12 +1,12 @@
 {
   "name": "Tech Hub",
   "short_name": "Tech Hub",
+  "description": "PGVCL Tech Hub dashboards",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#FBF9FB",
-  "theme_color": "#D3156A",
+  "background_color": "#ffffff",
+  "theme_color": "#0C59A4",
   "icons": [
     {
       "src": "icon-192.png",
